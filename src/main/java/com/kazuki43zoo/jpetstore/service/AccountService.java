@@ -1,5 +1,5 @@
 /*
- *    Copyright 2016-2017 the original author or authors.
+ *    Copyright 2016-2026 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -15,6 +15,7 @@
  */
 package com.kazuki43zoo.jpetstore.service;
 
+import com.kazuki43zoo.jpetstore.component.exception.DuplicateUsernameException;
 import com.kazuki43zoo.jpetstore.domain.Account;
 import com.kazuki43zoo.jpetstore.mapper.AccountMapper;
 import lombok.RequiredArgsConstructor;
@@ -36,6 +37,10 @@ public class AccountService {
 
 	@Transactional
 	public void createAccount(Account account) {
+		String username = account.getUsername();
+		if (accountMapper.countByUsername(username) > 0) {
+			throw new DuplicateUsernameException(username);
+		}
 		account.setPassword(passwordEncoder.encode(account.getPassword()));
 		accountMapper.insertAccount(account);
 		accountMapper.insertProfile(account);

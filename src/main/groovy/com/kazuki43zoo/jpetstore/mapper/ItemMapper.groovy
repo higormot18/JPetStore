@@ -1,5 +1,5 @@
 /*
- *    Copyright 2016-2017 the original author or authors.
+ *    Copyright 2016-2026 the original author or authors.
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -34,8 +34,9 @@ interface ItemMapper {
             QTY = QTY - #{increment}
         WHERE
             ITEMID = #{itemId}
+            AND QTY >= #{increment}
     ''')
-    void updateInventoryQuantity(@Param("itemId") String itemId, @Param("increment") int increment)
+    int updateInventoryQuantity(@Param("itemId") String itemId, @Param("increment") int increment)
 
     @Select('''
         SELECT
@@ -45,7 +46,7 @@ interface ItemMapper {
         WHERE
             ITEMID = #{itemId}
     ''')
-    int getInventoryQuantity(String itemId)
+    Integer getInventoryQuantity(String itemId)
 
     @Select('''
         SELECT
